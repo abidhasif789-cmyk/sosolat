@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="ms"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Solat Tiang Agama</title>
+<meta name="claude:search" content="Laman pembelajaran interaktif Pendidikan Islam Tahun 1 tentang lima waktu solat fardu. Murid meneroka dunia 3D bergaya blok, mengutip bintang dan bermain kuiz larian tiga lorong. Latar krim, hijau zaitun dan kuning.">
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;700&family=Nunito:wght@500;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--bg:#FFF8E7;--card:#fff;--tx:#4A3B6B}
+*{box-sizing:border-box;margin:0}html,body{height:100%;overflow:hidden}
+body{line-height:1.5;font:500 17px/1.5 Nunito,"Arial Rounded MT Bold",sans-serif;background:var(--bg);color:var(--tx)}
+canvas{position:fixed;inset:0}
+nav{position:fixed;top:0;left:0;right:0;z-index:9;display:flex;gap:4px;overflow-x:auto;background:#CDB4DB;padding:calc(6px + env(safe-area-inset-top,0px)) 6px 6px}
+button{font:700 1rem Fredoka,"Arial Rounded MT Bold",sans-serif;border:0;border-radius:16px;padding:10px 16px;background:#FFE082;color:#4A3B6B;box-shadow:0 4px 0 #0004;cursor:pointer;white-space:nowrap}
+button:active{transform:translateY(3px)}button:disabled{opacity:.45}button:focus-visible{outline:3px solid #fff}
+nav button{background:#fff;color:#4A3B6B;font-size:.85rem;padding:8px 11px}nav button.on{background:#FFE082;color:#4A3B6B}
+.pg{position:fixed;inset:0;display:none;overflow-y:auto;padding:72px 14px 30px;text-align:center}
+.pg.on{display:block;animation:in .4s}@keyframes in{from{opacity:0;transform:translateY(14px)}}
+.solid{background:var(--bg)}h1{font-size:clamp(2.2rem,8vw,4.5rem);line-height:1.05}h2{font-size:clamp(1.6rem,5vw,2.4rem);margin-bottom:10px}
+.box{background:var(--card);border-radius:22px;padding:16px;box-shadow:0 6px 18px #0003;max-width:760px;margin:12px auto}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:12px;max-width:900px;margin:auto}
+.grid button{white-space:normal;background:var(--card);color:var(--tx);border:4px solid #A8DDB5;transition:transform .2s}
+.grid button:hover{transform:translateY(-6px) rotate(-1deg)}.grid span{display:block;font-size:2.8rem;border-radius:10px;margin-bottom:6px}.grid small{display:block;font-weight:500}
+.tl{position:relative;height:96px;border-radius:20px;max-width:760px;margin:12px auto;background:linear-gradient(90deg,#f7a86b,#8fd3f4,#ffd27a,#e8704f,#8f7fd0);display:flex;justify-content:space-around;align-items:flex-end;color:#fff;text-shadow:0 1px 3px #000;padding-bottom:8px}
+.tl i{position:absolute;top:8px;width:30px;height:30px;border-radius:50%;background:#FFE082;box-shadow:0 0 20px #FFE082;animation:sun 10s linear infinite}@keyframes sun{from{left:2%}to{left:92%}}
+.hud{position:fixed;left:8px;right:8px;top:62px;display:flex;flex-wrap:wrap;gap:6px;justify-content:center;z-index:3}
+.chip{background:var(--card);color:var(--tx);border-radius:14px;padding:8px 12px}
+.pad{position:fixed;bottom:calc(12px + env(safe-area-inset-bottom,0px));left:12px;display:grid;grid-template-columns:repeat(3,56px);gap:5px;z-index:3;touch-action:none;user-select:none}
+.pad button{height:52px;padding:0}#jump{position:fixed;right:16px;bottom:30px;width:84px;height:84px;border-radius:50%;z-index:3;touch-action:none}
+#ov{position:fixed;inset:0;z-index:8;background:#0008;display:none;align-items:center;justify-content:center;padding:16px;overflow:auto;text-align:center}
+#ov .box{width:100%;max-width:520px;margin:auto}#ov button{margin:6px}
+#q{position:fixed;top:112px;left:8px;right:8px;z-index:3;display:none}#opts{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-top:8px}
+#opts div{border:3px solid #A8DDB5;border-radius:12px;padding:6px}#opts div.on{background:#FFE082;color:#4A3B6B}
+.star{position:fixed;pointer-events:none;color:#FFE082;font-size:26px;animation:fl 3s ease-in-out infinite alternate}@keyframes bob{to{transform:translateY(-8px)}}@keyframes fl{to{transform:translateY(-18px) rotate(30deg)}}
+.solid{background:radial-gradient(ellipse at 20% 115%,#A8DDB5 30%,#0000 31%),radial-gradient(ellipse at 85% 118%,#8fd09f 30%,#0000 31%),linear-gradient(#87CEEB,#FFF8E7 75%);background-color:#FFF8E7}
+.solid h2{background:#FFE082;display:inline-block;padding:6px 20px;border-radius:30px}.solid:after{content:"🌷 🌼 🌸 🌻 🌷 🌼";display:block;font-size:1.8rem;margin-top:20px}
+.box{border:4px solid #CDB4DB}.grid button:nth-child(odd){border-color:#FFB6C1}.grid button:nth-child(3n){border-color:#FFB366}
+.only nav{display:none}.only .pg{padding-top:12px}.only .hud{top:8px}.only #q{top:60px}
+.only .nx{display:none}
+h1,h2,h3,.grid b{font-family:Fredoka,"Arial Rounded MT Bold",sans-serif;line-height:1.2}nav button{font-family:Nunito,sans-serif;font-weight:800}
+#utama{padding:0}.hero{position:relative;height:100%;padding-top:72px}.sec{padding:30px 14px;margin:0}#utama .sec:after{display:none}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:14px;max-width:960px;margin:12px auto 28px}.cards .box{margin:0;width:100%}.cards ul,.cards ol{text-align:left;padding-left:22px}.ic{font-size:2.6rem}
+footer{background:#CDB4DB;color:#3d2f5c;padding:16px;margin-top:20px;border-radius:20px}
+textarea{width:100%;min-height:100px;font:500 1rem Nunito,sans-serif;padding:10px;border-radius:14px;border:3px solid #A8DDB5;margin:8px 0}textarea:read-only{background:#eee}
+.hud .chip{font-size:.85rem}#q{position:static;width:100%;margin:0 auto}.only .hero{padding-top:12px}
+</style></head><body><script>window.ONLY="utama"</script>
+<nav id="nav"></nav>
+<section class="pg" id="utama"><div class="hero">
+<div class="chip" style="display:inline-block">👋 Hai, murid-murid! Selamat datang ke dunia solat!</div>
+<h1 style="text-shadow:0 3px 0 #fff,0 0 20px #fff;margin:10px">SOLAT TIANG AGAMA</h1><div class="box" style="display:inline-block;padding:8px 14px">Jom kenali lima waktu solat fardu!</div>
+<div style="position:absolute;bottom:20px;left:0;right:0"><button class="nx" onclick="go('menu')">🚀 MULA PEMBELAJARAN</button> <button onclick="$('mak').scrollIntoView({behavior:'smooth'})">📘 Maklumat ⬇</button></div></div>
+<div class="solid sec" id="mak"><h2>MAKLUMAT PEMBELAJARAN</h2><div class="cards">
+<div class="box"><div class="ic">📗</div><h3>STANDARD KANDUNGAN (SK)</h3><p>4.4 Memahami dan mengamalkan solat fardu.</p></div>
+<div class="box" style="border-color:#FFB366"><div class="ic">🎯</div><h3>STANDARD PEMBELAJARAN (SP)</h3><ul><li>4.4.3 Menyatakan lima waktu solat fardu.</li><li>4.4.4 Menjelaskan waktu bagi setiap solat fardu.</li><li>4.4.5 Menghuraikan kepentingan solat fardu pada awal waktu.</li></ul></div>
+<div class="box" style="border-color:#FFB6C1"><div class="ic">⭐</div><h3>OBJEKTIF PEMBELAJARAN</h3><p>Pada akhir pembelajaran, murid dapat:</p><ol><li>Menyatakan lima waktu solat fardu dengan betul.</li><li>Menjelaskan waktu bermula dan berakhir bagi setiap solat fardu.</li><li>Menghuraikan kepentingan menunaikan solat fardu pada awal waktu.</li></ol></div></div>
+<footer>🕌 Solat Tiang Agama · Pendidikan Islam Tahun 1</footer></div></section>
+<section class="pg solid" id="menu"><h2>🗺️ Peta Pengembaraan</h2><div class="grid" id="mg"></div></section>
+<section class="pg solid" id="pengenalan">
+<h2>A. APA ITU SOLAT FARDU?</h2><div class="box">🤲 Solat fardu ialah solat yang wajib dilaksanakan oleh setiap orang Islam yang cukup syarat.<br>Kita solat untuk menyembah Allah.<br>Kita solat fardu lima waktu setiap hari.</div>
+<h2>B. LIMA WAKTU SOLAT FARDU</h2><div class="cards" id="pc"></div>
+<h2>C. GARIS MASA LIMA WAKTU SOLAT</h2><p>Dari pagi hingga malam ➡</p><div class="tl"><i></i><b>🌅<br>Subuh</b><b>☀️<br>Zohor</b><b>🌤️<br>Asar</b><b>🌇<br>Maghrib</b><b>🌙✨<br>Isyak</b></div>
+<h2>D. KEPENTINGAN SOLAT FARDU</h2><div class="cards"><div class="box">💖<br>Mendekatkan diri kepada Allah.</div><div class="box">🤲<br>Tanda ketaatan kepada Allah.</div><div class="box">⏰<br>Membentuk disiplin diri.</div><div class="box">💭<br>Melatih kita sentiasa mengingati Allah.</div><div class="box">😊<br>Membentuk akhlak yang baik.</div></div>
+<h2>E. KEPENTINGAN SOLAT PADA AWAL WAKTU</h2><div class="cards"><div class="box">📅<br>Melatih diri supaya berdisiplin.</div><div class="box">💪<br>Menunjukkan kesungguhan melaksanakan perintah Allah.</div><div class="box">🏃<br>Mengelakkan diri daripada melengah-lengahkan solat.</div><div class="box">✅<br>Membentuk sikap bertanggungjawab.</div></div>
+<h2>F. AKTIVITI MINI</h2><div id="mini"></div><button class="nx" onclick="go('tutorial')">Jom bermain ▶</button></section>
+<section class="pg" id="tutorial">
+<div class="hud"><span class="chip" id="ast"></span><span id="lv"></span><span class="chip">Kumpul 5 ⭐ dan pergi ke bulatan kuning. Gerak: anak panah. Lompat: Space.</span><button onclick="swap(this)">👦👧</button><button onclick="pause()">⏸ Jeda</button><button onclick="startAdv(L)">🔄 Mula semula</button></div>
+<div class="pad" id="pad"><i></i><button data-k="u">▲</button><i></i><button data-k="l">◀</button><button data-k="d">▼</button><button data-k="r">▶</button></div><button id="jump" data-k="j">LOMPAT</button>
+</section>
+<section class="pg" id="kuiz"><div class="hud"><span class="chip" id="rst"></span><button onclick="swap(this)">👦👧</button><button onclick="pause()">⏸</button><button onclick="intro()">🔄</button><div class="box" id="q"><b id="qt"></b><div id="opts"></div></div></div>
+</section>
+<section class="pg solid" id="penutup"><h2>🌟 REFLEKSI</h2><p>Apa yang anda pelajari hari ini? Taip jawapan anda.</p><div id="rf"></div>
+<button onclick="hantar()" id="bh">📨 Hantar</button> <button onclick="ubah()">✏️ Edit</button> <button onclick="padam()">🗑️ Padam</button>
+<div class="box" id="sum" aria-live="polite">Belum ada jawapan dihantar.</div>
+<details class="box"><summary>💡 Ingat semula</summary>Subuh (2) · Zohor (4) · Asar (4) · Maghrib (3) · Isyak (4) rakaat.<br>Solat pada awal waktu melatih kita berdisiplin dan bertanggungjawab.</details>
+<button class="nx" onclick="go('menu')">🏠 Menu</button></section>
+<div id="ov"><div class="box" id="ob"></div></div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script>
+const ONLY=window.ONLY||"";if(ONLY)document.body.className="only";
+const $=i=>document.getElementById(i),R=Math.random;
+const P=[["Subuh",2,"🌅","#f7b28a","Bermula apabila terbit fajar sadiq.","Berakhir sebelum matahari terbit (syuruk)."],
+["Zohor",4,"☀️","#8fd3f4","Bermula selepas matahari gelincir (melepasi tengah langit).","Berakhir apabila masuk waktu Asar."],
+["Asar",4,"🌤️","#ffd27a","Bermula apabila bayang sesuatu benda melebihi panjangnya.","Berakhir sebelum matahari terbenam."],
+["Maghrib",3,"🌇","#e8704f","Bermula sebaik sahaja matahari terbenam.","Berakhir apabila mega merah hilang."],
+["Isyak",4,"🌙","#3a4580","Bermula apabila mega merah hilang.","Berakhir sebelum masuk waktu Subuh."]];
+/* bunyi */
+let ac;function beep(f,d=.15){try{ac=ac||new AudioContext();ac.resume();const o=ac.createOscillator(),g=ac.createGain();o.frequency.value=f;g.gain.setValueAtTime(.12,ac.currentTime);g.gain.exponentialRampToValueAtTime(.001,ac.currentTime+d);o.connect(g);g.connect(ac.destination);o.start();o.stop(ac.currentTime+d)}catch(e){}}
+/* 3D */
+let ren,scene,cam;try{ren=new THREE.WebGLRenderer({antialias:true});ren.setPixelRatio(Math.min(devicePixelRatio,1.5));document.body.prepend(ren.domElement);cam=new THREE.PerspectiveCamera(60,1,.1,300);const rs=()=>{ren.setSize(innerWidth,innerHeight);cam.aspect=innerWidth/innerHeight;cam.fov=cam.aspect<1?78:60;cam.updateProjectionMatrix()};onresize=rs;rs()}catch(e){ren=null}
+const M={},mat=c=>M[c]||(M[c]=new THREE.MeshLambertMaterial({color:c}));
+function mesh(g,c,x,y,z,p=scene){const m=new THREE.Mesh(g,mat(c));m.position.set(x,y,z);p.add(m);return m}
+const box=(w,h,d,c,x,y,z,p)=>mesh(new THREE.BoxGeometry(w,h,d),c,x,y,z,p);
+const ball=(r,c,x,y,z,p)=>mesh(new THREE.SphereGeometry(r,14,10),c,x,y,z,p);
+const cyl=(a,b,h,c,x,y,z,p)=>mesh(new THREE.CylinderGeometry(a,b,h,12),c,x,y,z,p);
+const group=(x,z,p=scene)=>{const g=new THREE.Group();g.position.set(x,0,z);p.add(g);return g};
+let solids=[],clouds=[];
+const solid=(x,z,w,d,h)=>solids.push({x,z,w:w/2+.4,d:d/2+.4,h});
+function mosque(x,z){const g=group(x,z);box(7,3.5,5,0xfff1c9,0,1.75,0,g);ball(2,0x5fc9c0,0,3.6,0,g);cyl(.05,.2,1.2,0xF5D76E,0,6,0,g);for(const s of[-4.2,4.2]){cyl(.5,.6,7,0xffb6c1,s,3.5,0,g);cyl(0,.8,1.6,0xb48fd0,s,7.8,0,g)}box(1.4,2.2,.2,0x3B2E24,0,1.1,2.55,g);for(const s of[-2.3,2.3])box(.9,1.2,.2,0xffd95e,s,1.8,2.55,g);solid(x,z,9.4,5,9)}
+function house(x,z,c,col){const g=group(x,z);box(3,2.2,3,c,0,1.1,0,g);cyl(0,2.6,1.6,0xff8f70,0,3,0,g).rotation.y=Math.PI/4;box(.8,1.3,.1,0x3B2E24,0,.65,1.55,g);if(col)solid(x,z,3,3,9)}
+function tree(x,z,p){const g=group(x,z,p);box(.5,1.6,.5,0x7a5535,0,.8,0,g);box(2,1.6,2,0x4f7d3a,0,2.3,0,g);box(1.2,1,1.2,0x65964a,0,3.4,0,g);return g}
+function kid(f=girl){const g=group(0,0),k=new THREE.Group();g.add(k);const limb=(x,y,c,h)=>{const q=new THREE.Group();q.position.set(x,y,0);k.add(q);box(.26,h,.28,c,0,-h/2,0,q);return q};const top=f?0xFFB6C1:0x5bb8e8;
+g.legs=[limb(-.2,.7,0x6a5a9a,.7),limb(.2,.7,0x6a5a9a,.7)];cyl(.36,f?.68:.45,.9,top,0,1.05,0,k);g.arms=[limb(-.52,1.45,top,.65),limb(.52,1.45,top,.65)];
+ball(.46,0xffd3ae,0,1.9,0,k);for(const x of[-.17,.17]){ball(.065,0x2b2b40,x,1.95,.43,k);ball(.08,0xff9aa2,x*1.7,1.79,.37,k)}box(.2,.05,.05,0xc0504d,0,1.73,.44,k);
+if(f){ball(.52,0xb48fd0,0,1.98,-.12,k);cyl(.4,.6,.4,0xb48fd0,0,1.45,-.1,k)}else cyl(.3,.4,.25,0xffffff,0,2.32,0,k);g.body=k;return g}
+function swing(g,t,a){const s=Math.sin(t*11)*a;g.legs[0].rotation.x=s;g.legs[1].rotation.x=-s;g.arms[0].rotation.x=-s;g.arms[1].rotation.x=s}
+function star(x,y,z){const g=new THREE.Group();g.position.set(x,y,z);scene.add(g);for(const r of[0,Math.PI/4])box(.55,.55,.15,0xffd42a,0,0,0,g).rotation.z=r;return g}
+function world(i){scene=new THREE.Scene();solids=[];clouds=[];const sky=[0xffc9b5,0x87CEEB,0xffe0a0,0xffab8a,0x5565b5][i];scene.background=new THREE.Color(sky);scene.fog=new THREE.Fog(sky,35,110);const night=i==4;
+scene.add(new THREE.HemisphereLight(0xffffff,0x665544,night?.7:.85));const s=new THREE.DirectionalLight([0xffc9a0,0xffffff,0xffe0a0,0xff9060,0x8fa8ff][i],.5);s.position.set(5,10,6);scene.add(s);
+box(120,1,300,night?0x5f9a78:0x8ed081,0,-.5,-100);
+ball(3,night?0xffffff:0xfff0a0,[-22,0,20,-18,18][i],[6,30,18,5,24][i],-60).material=new THREE.MeshBasicMaterial({color:night?0xeef2ff:0xffe680,fog:false});
+if(night)for(let n=0;n<90;n++)box(.2,.2,.2,0,R()*120-60,12+R()*30,-70).material=new THREE.MeshBasicMaterial({color:0xffffff,fog:false});
+else for(let n=0;n<8;n++){const c=group(R()*60-30,-20-R()*30);c.position.y=10+R()*8;box(4,1,2,0xffffff,0,0,0,c);box(2,1,2,0xffffff,.5,.8,0,c);clouds.push(c)}
+for(let n=0;n<70;n++){const x=(n%2?1:-1)*(5+R()*14),z=12-R()*40;box(.08,.3,.08,0x4f9d5d,x,.15,z);ball(.18,[0xFFB6C1,0xFFE082,0xCDB4DB,0xFFB366,0xffffff][n%5],x,.38,z)}}
+
+let girl=false,page='utama',mode='',paused=false,keys={},t=0,hero,L=0,open=0,got=0,stars=[],beacon,vy=0,seen=false;
+function modal(h,btns){const o=$('ob');o.innerHTML=h+'<div></div>';for(const[n,f]of btns){if(ONLY&&/kuiz|Penutup|Menu/.test(n))continue;const b=document.createElement('button');b.textContent=n;b.onclick=()=>{b.blur();$('ov').style.display='none';paused=false;keys={};f&&f()};o.lastChild.append(b)}$('ov').style.display='flex';paused=true;keys={}}
+function pause(){if(!paused)modal('<h2>⏸ Berehat sekejap</h2>',[['▶ Sambung']])}
+function swap(b){b.blur();girl=!girl;const o=hero;hero=kid();hero.position.copy(o.position);hero.rotation.copy(o.rotation);scene.remove(o)}
+function startAdv(i){L=i;mode='adv';paused=false;seen=false;got=0;vy=0;world(i);mosque(0,-18);
+house(-11,-6,0xF7F3E9,1);house(11,-6,0xd9b98c,1);house(-13,8,0xd9b98c,1);
+for(const[x,z]of[[13,9],[-7,-15],[8,-14],[-16,-2],[16,0]]){tree(x,z);solid(x,z,.8,.8,9)}
+if(i==2)for(let n=0;n<40;n++)ball(.25,[0xff6f91,0xffffff,0xF5D76E][n%3],R()*30-15,.2,R()*26-12);
+for(const[x,z]of[[-5,2],[6,-4]]){box(2,1.1,2,0xa9743f,x,.55,z);solid(x,z,2,2,1.1)}
+stars=[[-5,2.2,2],[6,2.2,-4],[-9,1,-11],[10,1,5],[0,1,6]].map(a=>star(...a));
+beacon=group(0,-12);cyl(1.6,1.6,.2,0xF5D76E,0,.1,0,beacon);beacon.gem=box(.8,.8,.8,0x6D7A52,0,2.6,0,beacon);
+hero=kid();hero.position.set(0,0,11);hero.rotation.y=Math.PI;hud();
+modal(`<h2>${P[i][2]} Tahap ${i+1}: ${P[i][0]}</h2><p>Kutip 5 bintang ⭐ (lompat ke atas kotak!). Kemudian pergi ke bulatan kuning di depan masjid.<br><small>Gerak: WASD / anak panah. Lompat: Space.</small></p>`,[['Mula!']])}
+function hud(){$('ast').textContent=`${P[L][2]} ${P[L][0]} · ⭐ ${got}/5`;$('lv').innerHTML='';P.forEach((p,i)=>{const b=document.createElement('button');b.textContent=i<open?'✅':i==open?i+1:'🔒';b.title=p[0];b.disabled=i>open;b.onclick=()=>{b.blur();startAdv(i)};$('lv').append(b,' ')})}
+function checkpoint(){const p=P[L],h=`<h2>${p[2]} Solat ${p[0]}</h2><p><b>${p[1]} rakaat</b><br>${p[4]}<br>${p[5]}</p>`;
+if(got<5){modal(h+`<p>Cari ${5-got} bintang lagi!</p>`,[['Teruskan cari']]);return}
+open=Math.max(open,L+1);hud();beep(990,.5);
+if(L<4)modal(h+'<p>🎉 Tahap selesai!</p>',[['Tahap seterusnya ▶',()=>startAdv(L+1)]]);
+else modal(h+'<h2>🏆 Semua 5 tahap selesai!</h2>',[['Jom kuiz!',()=>go('kuiz')],['Main semula',()=>startAdv(0)]])}
+function adv(d){let x=(keys.r?1:0)-(keys.l?1:0),z=(keys.d?1:0)-(keys.u?1:0);const p=hero.position,n=Math.hypot(x,z);
+const free=(a,b)=>!solids.some(s=>Math.abs(a-s.x)<s.w&&Math.abs(b-s.z)<s.d&&p.y<s.h-.05);
+if(n){x*=7*d/n;z*=7*d/n;if(free(p.x+x,p.z)&&Math.abs(p.x+x)<19)p.x+=x;if(free(p.x,p.z+z)&&p.z+z<15&&p.z+z>-24)p.z+=z;hero.rotation.y=Math.atan2(x,z)}swing(hero,t,n?.7:0);
+let floor=0;for(const s of solids)if(Math.abs(p.x-s.x)<s.w&&Math.abs(p.z-s.z)<s.d&&p.y>=s.h-.05)floor=Math.max(floor,s.h);
+if(keys.j&&p.y<=floor+.01){vy=8.5;beep(420)}vy-=20*d;p.y+=vy*d;if(p.y<floor){p.y=floor;vy=0}
+stars.forEach(s=>{s.rotation.y+=2*d;if(s.visible&&Math.hypot(s.position.x-p.x,s.position.z-p.z)<1.1&&Math.abs(s.position.y-p.y-1)<1.2){s.visible=false;got++;beep(1200);hud()}});
+beacon.gem.rotation.y+=d*2;const near=Math.hypot(p.x,p.z+12)<1.8;if(near&&!seen)checkpoint();seen=near;
+cam.position.set(p.x,p.y+6,p.z+9);cam.lookAt(p.x,p.y+1,p.z-2)}
+/* pelari */
+const Q=[["Berapakah solat fardu sehari semalam?",["Tiga","Lima","Enam"],1],["Solat manakah 2 rakaat?",["Subuh","Zohor","Isyak"],0],["Maghrib ada berapa rakaat?",["Dua","Tiga","Empat"],1],["Solat manakah pada waktu malam?",["Subuh","Zohor","Isyak"],2],
+["Subuh bermula apabila masuk fajar sadiq.",["BETUL","➖","PALSU"],0],["Zohor bermula apabila matahari terbit.",["BETUL","➖","PALSU"],2],["Maghrib bermula selepas matahari terbenam.",["BETUL","➖","PALSU"],0],
+["Padankan solat dengan rakaat.",[["Subuh","2 rakaat"],["Maghrib","3 rakaat"],["Zohor","4 rakaat"]]],["Padankan solat dengan waktu bermula.",[["Subuh","Terbit fajar sadiq"],["Zohor","Matahari gelincir"],["Maghrib","Matahari terbenam"]]],["Padankan tindakan yang sesuai.",[["Dengar azan","Segera berwuduk"],["Sudah berwuduk","Terus solat"],["Solat awal waktu","Berdisiplin"]]]];
+let qi,score,lives,lane,items,gate,next,spawn,jy,jv,slide,hurt,running=false;
+function intro(){mode='run';running=false;world(1);items=[];
+for(let n=0;n<14;n++){const z=-n*9,s=n%2?1:-1;const g=group(s*7,z);box(2.5,2+n%3,3,[0xF7F3E9,0xd9b98c,0x9fb59a][n%3],0,1.2,0,g);ball(.9,0xF5D76E,0,2.6+n%3/2,0,g);items.push({o:g,k:'bg'});items.push({o:tree(-s*6,z),k:'bg'})}
+box(8,.05,300,0xcbb894,0,.03,-100);for(const x of[-1.2,1.2])box(.1,.02,300,0xffffff,x,.07,-100);
+hero=kid();hero.rotation.y=Math.PI;cam.position.set(0,4.8,7);cam.lookAt(0,1.2,-6);
+qi=0;score=0;lives=3;lane=1;gate=null;next=5;spawn=1;jy=jv=slide=hurt=0;$('q').style.display='none';rhud();
+modal('<h2>🏃 PRAYER RUNNER CHALLENGE</h2><p>◀ ▶ tukar lorong (atau leret)<br>▲ lompat halangan rendah<br>▼ gelongsor bawah palang<br>Pilih jawapan dengan berlari ke lorongnya!</p>',[['Mula lari!',()=>running=true]])}
+function rhud(){$('rst').textContent=`${'❤️'.repeat(lives)} · ⭐ ${score} · Soalan ${Math.min(qi+1,10)}/10 ${'▮'.repeat(qi)}${'▯'.repeat(10-qi)}`}
+function mark(){[...$('opts').children].forEach((e,i)=>e.classList.toggle('on',i==lane))}
+function ask(){const q=Q[qi];if(q[2]===undefined)return order(q);$('qt').textContent=q[0];$('opts').innerHTML=q[1].map((a,i)=>`<div>${['◀','●','▶'][i]} ${a}</div>`).join('');$('q').style.display='block';mark();
+gate=group(0,-75);for(let i=0;i<3;i++){const x=(i-1)*2.4;box(.2,3,.2,0x3B2E24,x-1.05,1.5,0,gate);box(2.2,.6,.2,[0xF5D76E,0x6D7A52,0xe8805a][i],x,3.2,0,gate)}}
+function order(q){let n=0,pick=null;const a=q[1];
+modal(`<h2>${q[0]}</h2><p>Tekan satu di kiri, kemudian pasangannya di kanan.</p><div id="om" style="display:grid;grid-template-columns:1fr 1fr;gap:4px"></div>`,[]);
+a.forEach((p,i)=>{const L1=document.createElement('button'),R1=document.createElement('button'),j=(i+1)%a.length;L1.textContent=p[0];R1.textContent=a[j][1];L1.style.whiteSpace=R1.style.whiteSpace='normal';
+L1.onclick=()=>{[...$('om').children].forEach(c=>c.style.outline='');L1.style.outline='4px solid #4A3B6B';pick={b:L1,i}};
+R1.onclick=()=>{if(!pick)return;if(pick.i!=j){$('ov').style.display='none';answer(false,q);return}pick.b.disabled=R1.disabled=true;pick.b.style.outline='';pick=null;beep(700+n*90);if(++n==a.length){$('ov').style.display='none';paused=false;answer(true,q)}};$('om').append(L1,R1)})}
+function answer(ok,q){$('q').style.display='none';if(gate){scene.remove(gate);gate=null}qi++;next=5;
+if(ok){score+=100;beep(880,.4)}else{lives--;beep(150,.4)}rhud();
+const ans=q[2]===undefined?q[1].map(p=>p.join(' = ')).join('; '):q[1][q[2]];
+modal(`<h2>${ok?'✅ Betul! Syabas!':'❌ Cuba lagi nanti'}</h2><p>${q[0]}<br><b>Jawapan: ${ans}</b></p>`,[['Teruskan',()=>{if(!lives||qi>=10)end()}]])}
+function end(){running=false;modal(`<h2>${lives?'🏆 Tamat!':'💔 Nyawa habis'}</h2><p>Markah: ${score}</p>`,[['Main semula',intro],['Penutup ▶',()=>go('penutup')]])}
+function obstacle(){const k=['low','high','full','star','star'][R()*5|0],l=R()*3|0,g=group((l-1)*2.4,-60);
+if(k=='low')box(1.8,.7,.4,0xc0503a,0,.35,0,g);if(k=='high'){box(2,.6,.4,0x3B2E24,0,1.9,0,g);for(const x of[-1,1])box(.15,2,.15,0x3B2E24,x,1,0,g)}
+if(k=='full'){box(1.8,2.4,1.6,0x7a5535,0,1.3,0,g)}if(k=='star'){const s=star(0,0,0);g.add(s);s.position.y=1}items.push({o:g,k,l})}
+function run(d){if(!running)return;const v=10+qi*.3;hero.position.x+=((lane-1)*2.4-hero.position.x)*Math.min(1,d*12);
+if(jy>0||jv>0){jv-=22*d;jy=Math.max(0,jy+jv*d);if(!jy)jv=0}slide-=d;hurt-=d;hero.position.y=jy;hero.body.scale.y=slide>0?.5:1;hero.visible=!(hurt>0&&(t*12&1));swing(hero,t,.9);
+if(!gate){next-=d;spawn-=d;if(spawn<0&&next>2){obstacle();spawn=1.5}if(next<0&&!items.some(i=>i.k!='bg'&&i.o.position.z<0))ask()}
+items=items.filter(i=>{const o=i.o,was=o.position.z;o.position.z+=v*d;if(i.k=='bg'){if(o.position.z>9)o.position.z-=126;return true}
+if(i.k=='star')o.rotation.y+=d*3;
+if(was<0&&o.position.z>=0&&i.l==lane){if(i.k=='star'){score+=10;beep(1200);scene.remove(o);rhud();return false}
+if(hurt<=0&&(i.k=='full'||i.k=='low'&&jy<.7||i.k=='high'&&slide<=0)){lives--;hurt=1.5;beep(150,.3);rhud();if(!lives)end()}}
+if(o.position.z>8){scene.remove(o);return false}return true});
+if(gate){gate.position.z+=v*.9*d;if(gate.position.z>=0){const q=Q[qi];if(q[1][lane]=='➖')gate.position.z=-60;else answer(lane==q[2],q)}}}
+function act(a){if(mode!='run'||paused||!running)return;if(a=='l'&&lane)lane--;if(a=='r'&&lane<2)lane++;if(a=='u'&&!jy){jv=8;slide=0;beep(420)}if(a=='d'){slide=.9;jv=-10;beep(260)}mark()}
+/* kawalan */
+const K={ArrowUp:'u',ArrowDown:'d',ArrowLeft:'l',ArrowRight:'r',w:'u',s:'d',a:'l',d:'r',' ':'j'};
+onkeydown=e=>{const k=K[e.key]||K[e.key.toLowerCase()];if(!k||(page!='tutorial'&&page!='kuiz')||paused)return;e.preventDefault();document.activeElement.blur();keys[k]=1;if(!e.repeat)act(k=='j'?'u':k)};
+onkeyup=e=>{keys[K[e.key]||K[e.key.toLowerCase()]]=0};
+document.querySelectorAll('[data-k]').forEach(b=>{b.onpointerdown=e=>{e.preventDefault();keys[b.dataset.k]=1};b.onpointerup=b.onpointerleave=b.onpointercancel=()=>keys[b.dataset.k]=0});
+let sx,sy;addEventListener('touchstart',e=>{sx=e.touches[0].clientX;sy=e.touches[0].clientY},{passive:true});
+addEventListener('touchend',e=>{if(e.target.tagName=='BUTTON')return;const x=e.changedTouches[0].clientX-sx,y=e.changedTouches[0].clientY-sy;if(Math.max(Math.abs(x),Math.abs(y))>30)act(Math.abs(x)>Math.abs(y)?(x>0?'r':'l'):(y>0?'d':'u'))},{passive:true});
+document.addEventListener('touchmove',e=>{if(mode=='run'&&!paused)e.preventDefault()},{passive:false});
+/* navigasi */
+const N=[['utama','🏠 Utama'],['menu','Menu'],['pengenalan','Pengenalan'],['tutorial','Tutorial'],['kuiz','Kuiz'],['penutup','Penutup']];
+let prev='utama';
+function go(n){if(ONLY)return;if(location.hash=='#'+n)show();else location.hash=n}
+function show(){let n=ONLY||location.hash.slice(1);if(!N.some(a=>a[0]==n))n='utama';if(n!=page)prev=page;page=n;mode='';paused=false;keys={};running=false;$('ov').style.display='none';
+document.querySelectorAll('.pg').forEach(s=>s.classList.toggle('on',s.id==n));
+$('nav').innerHTML='<button onclick="go(prev)">⬅ Kembali</button>'+N.map(a=>`<button class="${a[0]==n?'on':''}" onclick="go('${a[0]}')">${a[1]}</button>`).join('');beep(600,.08);
+if(!ren){if(n=='tutorial'||n=='kuiz')modal('<p>Peranti ini tidak dapat memaparkan 3D. Cuba pelayar lain.</p>',[['Menu',()=>go('menu')]]);return}
+if(n=='tutorial')startAdv(Math.min(open,4));else if(n=='kuiz')intro();else if(n=='utama'){mode='home';world(1);mosque(0,-6);house(-9,-3,0xd9b98c);house(9,-3,0xF7F3E9);for(const x of[-6,6,-13,13])tree(x,2);hero=kid();hero.position.set(0,0,3);hero.scale.set(1.4,1.4,1.4);hero.position.x=-1.3;const h=kid(true);h.position.set(1.3,0,3);h.scale.set(1.4,1.4,1.4);for(const x of[-4,4])star(x,4,1)}}
+const card=(e,c,h,s)=>`<span style="background:${c}">${e}</span>${h}<small>${s}</small>`;
+[['pengenalan','📖','Pengenalan','Kenali solat fardu'],['tutorial','🕌','Tutorial','Teroka dunia 3D'],['kuiz','🏃','Kuiz','Lari dan jawab'],['penutup','🌟','Penutup','Ingat semula'],['utama','🏠','Kembali ke Utama','Halaman depan']].forEach(a=>{const b=document.createElement('button');b.innerHTML=card(a[1],'#FFE082',a[2],a[3]);b.onclick=()=>go(a[0]);$('mg').append(b)});
+P.forEach(p=>$('pc').insertAdjacentHTML('beforeend',`<div class="box" style="border-color:${p[3]}"><div class="ic">${p[2]}</div><h3>${p[0]}</h3><b>${p[1]} rakaat</b><p>${p[4]}</p><p>${p[5]}</p></div>`));
+[["Berapa rakaat solat Maghrib?",["2","3","4"],1],["Solat manakah bermula apabila terbit fajar sadiq?",["Subuh","Asar","Isyak"],0],["Apabila masuk waktu solat, apakah yang patut dibuat?",["Terus bermain","Lengahkan solat","Segera solat"],2]].forEach(([q,o,a],n)=>{const d=document.createElement('div');d.className='box';d.innerHTML=`<p><b>${n+1}. ${q}</b></p>`;const f=document.createElement('p');o.forEach((v,i)=>{const b=document.createElement('button');b.textContent=v;b.style.margin='5px';b.onclick=()=>{f.textContent=i==a?'✅ Hebat! Jawapan anda betul! 🌟':'❌ Belum tepat. Cuba lagi!';beep(i==a?880:180,.3)};d.append(b)});d.append(f);$('mini').append(d)});
+const RQ=["Apakah lima waktu solat fardu yang telah anda pelajari?","Bilakah waktu bermula dan berakhir bagi solat fardu?","Mengapakah kita perlu menunaikan solat pada awal waktu?"];
+RQ.forEach((q,i)=>$('rf').insertAdjacentHTML('beforeend',`<div class="box"><label for="r${i}"><b>${i+1}. ${q}</b></label><textarea id="r${i}" placeholder="Taip di sini..."></textarea></div>`));
+const ta=()=>[0,1,2].map(i=>$('r'+i));
+function hantar(){if(ta().some(t=>!t.value.trim())){$('sum').textContent='✍️ Sila jawab ketiga-tiga soalan.';return}$('sum').innerHTML='<h3>🎉 Ringkasan Jawapan</h3>';ta().forEach((t,i)=>{t.readOnly=true;const p=document.createElement('p');p.textContent=(i+1)+'. '+t.value;$('sum').append(p)});beep(880,.4)}
+function ubah(){ta().forEach(t=>t.readOnly=false);$('r0').focus()}
+function padam(){ta().forEach(t=>{t.value='';t.readOnly=false});$('sum').textContent='Jawapan telah dipadam.'}
+onhashchange=show;show();
+let last=0;(function loop(ms){requestAnimationFrame(loop);const d=Math.min((ms-last)/1000||0,.05);last=ms;if(!ren||!mode)return;if(!paused){t+=d;clouds.forEach(c=>{c.position.x+=d;if(c.position.x>35)c.position.x=-35});
+if(mode=='adv')adv(d);else if(mode=='run')run(d);else{cam.position.set(Math.sin(t*.3)*4,5,15);cam.lookAt(0,3.2,-3);swing(hero,t/3,.2)}}ren.render(scene,cam)})(0);
+</script></body></html>
